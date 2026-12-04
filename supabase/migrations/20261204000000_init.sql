@@ -247,6 +247,11 @@ grant select                         on public.notifications to authenticated;
 revoke update on public.notifications from authenticated;
 grant update (read_at) on public.notifications to authenticated;
 
+-- Hilfs-/Triggerfunktionen nicht per RPC aufrufbar machen
+revoke execute on function public.actor_name(uuid), public.status_label(text),
+  public.handle_new_user(), public.on_task_change(), public.on_message_insert(), public.set_updated_at()
+  from public, anon, authenticated;
+
 -- ---------------------------------------------------------------------
 -- Realtime
 -- ---------------------------------------------------------------------
