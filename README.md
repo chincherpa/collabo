@@ -31,7 +31,7 @@ supabase/
 1. Projekt auf <https://supabase.com> anlegen.
 2. Im **SQL Editor** die Dateien aus `supabase/migrations/` der Reihe nach ausführen
    (oder mit der CLI: `supabase link --project-ref <ref>` und `supabase db push`).
-   *Für das Projekt `rdhoevebkmrmjssqdvjk` ist das bereits erledigt.*
+   *Für das Projekt `yxlhqshjhsvayoaclmuv` ist das bereits erledigt.*
 3. Unter **Authentication → Sign In / Providers → Email** ggf. „Confirm email“ deaktivieren, wenn ihr keine Bestätigungsmail wollt.
 
 ### 2. Frontend

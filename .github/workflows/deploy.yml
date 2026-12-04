@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Öffentliche Werte (Publishable Key ist für den Browser gedacht, Schutz erfolgt über RLS)
-      VITE_SUPABASE_URL: https://rdhoevebkmrmjssqdvjk.supabase.co
-      VITE_SUPABASE_ANON_KEY: sb_publishable_nltjJ-KAq-9cqk_pRJahEw_t6vZm9v9
+      VITE_SUPABASE_URL: https://yxlhqshjhsvayoaclmuv.supabase.co
+      VITE_SUPABASE_ANON_KEY: sb_publishable_B_1S-PVe3tfF48NCt1_mmQ_f0Lf0HzF
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
