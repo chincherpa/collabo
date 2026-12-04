@@ -29,8 +29,9 @@ supabase/
 ### 1. Supabase-Projekt
 
 1. Projekt auf <https://supabase.com> anlegen.
-2. Im **SQL Editor** den Inhalt von `supabase/migrations/20261204000000_init.sql` ausführen
+2. Im **SQL Editor** die Dateien aus `supabase/migrations/` der Reihe nach ausführen
    (oder mit der CLI: `supabase link --project-ref <ref>` und `supabase db push`).
+   *Für das Projekt `rdhoevebkmrmjssqdvjk` ist das bereits erledigt.*
 3. Unter **Authentication → Sign In / Providers → Email** ggf. „Confirm email“ deaktivieren, wenn ihr keine Bestätigungsmail wollt.
 
 ### 2. Frontend
@@ -48,11 +49,20 @@ Beide Personen registrieren sich über die App. **Danach** unter
 Die Zugriffsregeln (RLS) erlauben jedem angemeldeten Nutzer Zugriff auf alle Karten und den Chat –
 offene Registrierung würde also Fremden Zugang geben.
 
-### 4. Deployment
+### 4. Deployment (GitHub Pages)
 
-Statischer Build: `npm run build` → Ordner `dist/`. Läuft auf Vercel, Netlify, Cloudflare Pages oder GitHub Pages
-(`base: './'` ist gesetzt). Die beiden `VITE_…`-Variablen müssen beim Build gesetzt sein.
-In Supabase unter **Authentication → URL Configuration** die Produktions-URL als Site URL / Redirect URL eintragen.
+`.github/workflows/deploy.yml` baut die App bei jedem Push und veröffentlicht sie auf
+**https://chincherpa.github.io/collabo/**. Einmalig nötig:
+
+1. GitHub → Repo → **Settings → Pages → Source: „GitHub Actions“**.
+2. Supabase → **Authentication → URL Configuration**:
+   Site URL `https://chincherpa.github.io/collabo/`, zusätzlich als Redirect URL eintragen
+   (für lokale Entwicklung auch `http://localhost:5173/`).
+
+Supabase-URL und Publishable Key stehen direkt im Workflow – beide sind für den Browser gedacht
+und öffentlich; geschützt werden die Daten durch Login + Row Level Security.
+
+Alternativ läuft der statische Build (`npm run build` → `dist/`) auch auf Vercel, Netlify oder Cloudflare Pages.
 
 ## Datenmodell
 
