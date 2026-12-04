@@ -4,6 +4,7 @@ Kleine Kollaborations-Web-App für ein Software-Projekt zu zweit:
 
 - **Kanban-Board** – Spalten Backlog / To Do / In Arbeit / Review / Erledigt, Drag & Drop, farbige Karten, Filter nach Person, Farbe und Text
 - **Gantt-Diagramm** – aus Start-/Enddatum der Karten; Balken per Maus verschieben bzw. an den Rändern verlängern, Zoom Tage/Wochen/Monate, Heute-Linie
+- **Mindmap / Pinnwand** – mehrere Pinnwände mit Titelkarte, Kategorien (Zeilen) und farbigen Notizzetteln; inline bearbeiten, per Drag & Drop umsortieren, Notiz mit einem Klick als Kanban-Karte ins Backlog übernehmen
 - **Chat** – mit Tages-Trennern, Links und Löschen eigener Nachrichten
 - **Benachrichtigungen** – die jeweils andere Person bekommt bei neuen Karten, Statuswechseln, Zuweisungen, Löschungen und Chat-Nachrichten einen Eintrag (Glocke, Toast, optional Desktop-Benachrichtigung). Vorbereitet für einen **Telegram-Bot**.
 - Alles live synchronisiert über **Supabase Realtime**, Login per E-Mail/Passwort
