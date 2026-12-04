@@ -65,3 +65,39 @@ export interface AppNotification {
   read_at: string | null;
   created_at: string;
 }
+
+// ------------------------------------------------------------ Mindmap / Pinnwand
+
+export const CATEGORY_COLOR = '#f5873b';
+
+export const NOTE_COLORS: { name: string; value: string }[] = [
+  { name: 'Hellblau', value: '#bfe6e0' },
+  { name: 'Grün', value: '#a9e46f' },
+  { name: 'Gelb', value: '#fbe983' },
+  { name: 'Rosa', value: '#f9b8c8' },
+  { name: 'Lila', value: '#d3c2f5' },
+  { name: 'Weiß', value: '#f8f8f4' },
+  { name: 'Orange', value: '#f5873b' },
+];
+
+export interface Board {
+  id: string;
+  title: string;
+  subtitle: string;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+/** parent_id = null → Kategorie (Zeile), sonst Notiz in dieser Kategorie */
+export interface BoardItem {
+  id: string;
+  board_id: string;
+  parent_id: string | null;
+  text: string;
+  color: string;
+  position: number;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}

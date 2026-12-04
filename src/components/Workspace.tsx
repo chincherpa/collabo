@@ -7,14 +7,16 @@ import Avatar from './Avatar';
 import Kanban from './Kanban';
 import Gantt from './Gantt';
 import Chat from './Chat';
+import Mindmap from './Mindmap';
 import TaskModal from './TaskModal';
 import ProfileModal from './ProfileModal';
 import NotificationBell from './NotificationBell';
 
-type View = 'board' | 'gantt' | 'chat';
+type View = 'board' | 'gantt' | 'mindmap' | 'chat';
 const VIEWS: { id: View; label: string }[] = [
   { id: 'board', label: 'Kanban' },
   { id: 'gantt', label: 'Gantt' },
+  { id: 'mindmap', label: 'Mindmap' },
   { id: 'chat', label: 'Chat' },
 ];
 
@@ -166,6 +168,9 @@ export default function Workspace({ userId }: { userId: string }) {
             onOpen={setEditing}
             onChangeDates={(id, start_date, due_date) => void patchTask(id, { start_date, due_date })}
           />
+        )}
+        {view === 'mindmap' && (
+          <Mindmap onError={(m) => toast(m, true)} onInfo={(m) => toast(m)} onCreateTask={(draft) => void saveTask(draft)} />
         )}
         {view === 'chat' && <Chat userId={userId} profiles={profiles} onError={(m) => toast(m, true)} />}
       </main>
