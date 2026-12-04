@@ -964,13 +964,8 @@ label.check {
   overflow: auto;
   margin: 0 1rem 1rem;
   border-radius: var(--radius);
-  border: 6px solid #d9dde3;
-  background-color: #1f3d8f;
-  background-image:
-    radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    radial-gradient(rgb(0 0 0 / 0.08) 1px, transparent 1px);
-  background-size: 5px 5px, 7px 7px;
-  background-position: 0 0, 2px 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
 }
 .pin-board {
   display: flex;
@@ -992,7 +987,7 @@ label.check {
   background: #f5873b;
   color: #b3261e;
   text-align: center;
-  box-shadow: 0 4px 10px rgb(0 0 0 / 0.35);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.2);
   cursor: pointer;
 }
 .pin-title-main {
@@ -1037,7 +1032,7 @@ label.check {
   right: 0;
   height: 4px;
   border-radius: 2px;
-  background: #fde047;
+  background: var(--accent);
 }
 .pin-row.drop-above::before {
   top: -9px;
@@ -1053,7 +1048,7 @@ label.check {
   position: relative;
   background: var(--c);
   color: #1c1c1c;
-  box-shadow: 0 3px 8px rgb(0 0 0 / 0.35);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
   white-space: pre-wrap;
   overflow-wrap: break-word;
   hyphens: auto;
@@ -1101,7 +1096,7 @@ label.check {
 }
 .pin-note:hover,
 .pin-category:hover {
-  outline: 2px solid rgb(255 255 255 / 0.55);
+  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .pin-note:hover {
   transform: rotate(0deg) scale(1.03);
@@ -1117,7 +1112,7 @@ label.check {
 .pin-note.drop-after::after,
 .pin-placeholder {
   content: '';
-  background: #fde047;
+  background: var(--accent);
   border-radius: 2px;
   width: 4px;
 }
@@ -1147,7 +1142,7 @@ label.check {
   align-items: stretch;
   display: flex;
   gap: 6px;
-  outline: 3px solid #fde047;
+  outline: 3px solid var(--accent);
   z-index: 3;
 }
 .pin-note.editing {
@@ -1201,9 +1196,9 @@ label.check {
   height: 44px;
   padding: 0;
   border-radius: 50%;
-  border: 2px dashed rgb(255 255 255 / 0.4);
+  border: 2px dashed var(--border);
   background: transparent;
-  color: rgb(255 255 255 / 0.75);
+  color: var(--muted);
   font-size: 1.4rem;
   opacity: 0;
   transition: opacity 0.15s;
@@ -1214,8 +1209,8 @@ label.check {
   opacity: 1;
 }
 .pin-add:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.1);
-  color: #fff;
+  background: var(--surface);
+  color: var(--text);
 }
 .pin-add-category {
   width: var(--cat-w);
