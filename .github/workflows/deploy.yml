@@ -23,12 +23,13 @@ jobs:
       VITE_SUPABASE_ANON_KEY: sb_publishable_nltjJ-KAq-9cqk_pRJahEw_t6vZm9v9
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

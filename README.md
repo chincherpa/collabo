@@ -8,7 +8,7 @@ Kleine Kollaborations-Web-App für ein Software-Projekt zu zweit:
 - **Benachrichtigungen** – die jeweils andere Person bekommt bei neuen Karten, Statuswechseln, Zuweisungen, Löschungen und Chat-Nachrichten einen Eintrag (Glocke, Toast, optional Desktop-Benachrichtigung). Vorbereitet für einen **Telegram-Bot**.
 - Alles live synchronisiert über **Supabase Realtime**, Login per E-Mail/Passwort
 
-Stack: Vite + React + TypeScript, `@supabase/supabase-js`. Keine weiteren Laufzeit-Abhängigkeiten.
+Stack: Vite + React + TypeScript, `@supabase/supabase-js`, Paketmanager **pnpm**. Keine weiteren Laufzeit-Abhängigkeiten.
 
 ## Projektstruktur
 
@@ -38,8 +38,8 @@ supabase/
 
 ```bash
 cp .env.example .env      # URL und anon/publishable Key eintragen (Project Settings → API)
-npm install
-npm run dev               # http://localhost:5173
+pnpm install
+pnpm dev                  # http://localhost:5173
 ```
 
 ### 3. Beide registrieren – dann Registrierung schließen
@@ -62,7 +62,7 @@ offene Registrierung würde also Fremden Zugang geben.
 Supabase-URL und Publishable Key stehen direkt im Workflow – beide sind für den Browser gedacht
 und öffentlich; geschützt werden die Daten durch Login + Row Level Security.
 
-Alternativ läuft der statische Build (`npm run build` → `dist/`) auch auf Vercel, Netlify oder Cloudflare Pages.
+Alternativ läuft der statische Build (`pnpm build` → `dist/`) auch auf Vercel, Netlify oder Cloudflare Pages.
 
 ## Datenmodell
 
