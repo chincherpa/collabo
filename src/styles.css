@@ -457,6 +457,15 @@ label.check {
   gap: 0.4rem;
   font-weight: 500;
 }
+.form-section {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.form-section h3 {
+  margin: 0;
+  font-size: 1rem;
+}
 .modal-actions {
   display: flex;
   align-items: center;
