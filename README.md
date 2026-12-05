@@ -50,20 +50,15 @@ Beide Personen registrieren sich über die App. **Danach** unter
 Die Zugriffsregeln (RLS) erlauben jedem angemeldeten Nutzer Zugriff auf alle Karten und den Chat –
 offene Registrierung würde also Fremden Zugang geben.
 
-### 4. Deployment (GitHub Pages)
+### 4. Deployment
 
-`.github/workflows/deploy.yml` baut die App bei jedem Push und veröffentlicht sie auf
-**https://chincherpa.github.io/collabo/**. Einmalig nötig:
+Es gibt keinen automatischen Deploy-Workflow. Der statische Build (`pnpm build` → `dist/`) läuft
+auf jedem statischen Hoster (z. B. Vercel, Netlify, Cloudflare Pages). Supabase-URL und Publishable Key
+für den Production-Build stehen in `.env.production` – beide sind für den Browser gedacht und öffentlich;
+geschützt werden die Daten durch Login + Row Level Security.
 
-1. GitHub → Repo → **Settings → Pages → Source: „GitHub Actions“**.
-2. Supabase → **Authentication → URL Configuration**:
-   Site URL `https://chincherpa.github.io/collabo/`, zusätzlich als Redirect URL eintragen
-   (für lokale Entwicklung auch `http://localhost:5173/`).
-
-Supabase-URL und Publishable Key stehen direkt im Workflow – beide sind für den Browser gedacht
-und öffentlich; geschützt werden die Daten durch Login + Row Level Security.
-
-Alternativ läuft der statische Build (`pnpm build` → `dist/`) auch auf Vercel, Netlify oder Cloudflare Pages.
+In Supabase unter **Authentication → URL Configuration** die Adresse der App als Site URL bzw.
+Redirect URL eintragen (für lokale Entwicklung auch `http://localhost:5173/`).
 
 ## Datenmodell
 
