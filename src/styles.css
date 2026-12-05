@@ -949,6 +949,23 @@ label.check {
 }
 
 /* ------------------------------------------------------------ Mindmap / Pinnwand */
+.mindmap-hint {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.zoom-controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.zoom-controls select {
+  width: auto;
+}
+.zoom-controls .icon-btn.small {
+  font-size: 1.2rem;
+  width: 2rem;
+}
 .mindmap {
   flex: 1;
   min-height: 0;
@@ -973,7 +990,6 @@ label.check {
   gap: 14px;
   padding: 24px;
   width: max-content;
-  min-width: 100%;
   --cat-w: 220px;
   --note-w: 150px;
   --row-h: 120px;

@@ -17,6 +17,9 @@ type DropTarget =
 type Draft = { parentId: string | null; seq: number };
 
 const STORAGE_KEY = 'collabo:board';
+const ZOOM_KEY = 'collabo:mindmap-zoom';
+const ZOOM_LEVELS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+const clampZoom = (z: number) => Math.min(ZOOM_LEVELS.at(-1)!, Math.max(ZOOM_LEVELS[0], z));
 
 /** Sortierposition zwischen zwei Nachbarn */
 function between(prev?: number, next?: number) {
@@ -48,6 +51,40 @@ export default function Mindmap({ onError, onInfo, onCreateTask }: Props) {
   const [editingTitle, setEditingTitle] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [drag, setDrag] = useState<DragState | null>(null);
+
+  // ------------------------------------------------------------ Zoom
+  const [zoom, setZoom] = useState(() => clampZoom(Number(localStorage.getItem(ZOOM_KEY)) || 1));
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    localStorage.setItem(ZOOM_KEY, String(zoom));
+  }, [zoom]);
+  const zoomStep = (dir: 1 | -1) =>
+    setZoom((z) =>
+      dir > 0 ? (ZOOM_LEVELS.find((l) => l > z + 0.001) ?? z) : ([...ZOOM_LEVELS].reverse().find((l) => l < z - 0.001) ?? z),
+    );
+  const zoomFit = () => {
+    const c = canvasRef.current;
+    const b = boardRef.current;
+    if (!c || !b) return;
+    // getBoundingClientRect liefert die gezoomte Größe → durch den aktuellen Zoom teilen
+    const r = b.getBoundingClientRect();
+    const w = r.width / zoom;
+    const h = r.height / zoom;
+    setZoom(clampZoom(Math.floor(Math.min((c.clientWidth - 2) / w, (c.clientHeight - 2) / h) * 100) / 100));
+  };
+  // Strg/Cmd + Mausrad (bzw. Pinch auf dem Trackpad) zoomt stufenlos
+  useEffect(() => {
+    const c = canvasRef.current;
+    if (!c) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      setZoom((z) => clampZoom(Math.round(z * Math.exp(-e.deltaY * 0.002) * 100) / 100));
+    };
+    c.addEventListener('wheel', onWheel, { passive: false });
+    return () => c.removeEventListener('wheel', onWheel);
+  });
   const [drop, setDrop] = useState<DropTarget | null>(null);
 
   const { categories, notesBy } = useMemo(() => {
@@ -192,15 +229,38 @@ export default function Mindmap({ onError, onInfo, onCreateTask }: Props) {
         <button className="danger" onClick={() => deleteBoard(board)}>
           Pinnwand löschen
         </button>
-        <span className="muted small">
+        <span className="muted small mindmap-hint">
           Klick auf einen Zettel zum Bearbeiten · Enter speichert, Shift+Enter = neue Zeile · Zettel und Kategorien per
           Drag &amp; Drop verschieben
         </span>
         {itemsTable.error && <span className="error">{itemsTable.error}</span>}
+        <div className="zoom-controls" title="Zoom (auch Strg + Mausrad)">
+          <button className="icon-btn small" onClick={() => zoomStep(-1)} disabled={zoom <= ZOOM_LEVELS[0]} aria-label="Verkleinern">
+            −
+          </button>
+          <select value={zoom} onChange={(e) => setZoom(Number(e.target.value))} aria-label="Zoomstufe">
+            {!ZOOM_LEVELS.includes(zoom) && <option value={zoom}>{Math.round(zoom * 100)} %</option>}
+            {ZOOM_LEVELS.map((l) => (
+              <option key={l} value={l}>
+                {Math.round(l * 100)} %
+              </option>
+            ))}
+          </select>
+          <button
+            className="icon-btn small"
+            onClick={() => zoomStep(1)}
+            disabled={zoom >= ZOOM_LEVELS.at(-1)!}
+            aria-label="Vergrößern"
+          >
+            +
+          </button>
+          <button onClick={zoomFit}>Einpassen</button>
+          <button onClick={() => setZoom(1)}>100 %</button>
+        </div>
       </div>
 
-      <div className="pin-canvas">
-        <div className="pin-board">
+      <div className="pin-canvas" ref={canvasRef}>
+        <div className="pin-board" ref={boardRef} style={{ zoom }}>
           <TitleCard
             board={board}
             editing={editingTitle}
