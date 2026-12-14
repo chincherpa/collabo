@@ -13,8 +13,15 @@ begin;
 -- Keine 38 Einzel-Benachrichtigungen erzeugen
 alter table public.tasks disable trigger tasks_notify;
 
-insert into public.tasks (title, description, status, color, position)
-select d.title, d.description, 'backlog', d.color, d.pos * 1000
+-- Projekt „Warenwirtschaft“ anlegen, falls es noch nicht existiert
+-- (neu angelegt hat es keine Mitglieder → danach in der App unter ⚙ Einstellungen zuweisen)
+insert into public.projects (name)
+select 'Warenwirtschaft'
+where not exists (select 1 from public.projects where name = 'Warenwirtschaft');
+
+insert into public.tasks (project_id, title, description, status, color, position)
+select (select id from public.projects where name = 'Warenwirtschaft' order by created_at limit 1),
+       d.title, d.description, 'backlog', d.color, d.pos * 1000
 from (values
   -- Grundlagen ------------------------------------------------------
   (1, 'Grundlagen: Mandantenfähigkeit (2 Mandanten)', '#64748b',
@@ -75,7 +82,11 @@ from (values
   (37, 'Webshop: Datenexport (Ersatz bisheriger Funktion oder neu?)', '#64748b', E'Offene Entscheidung: bisherige Exportfunktion nachbauen oder neu konzipieren?\n\nMindmap: Datenexport in Webshop (grüner Zettel)'),
   (38, 'Webseite: CMS für Webseiteninhalte', '#64748b', E'Inhalte der Webseite über ein CMS pflegen.\n\nMindmap: Webseite')
 ) as d(pos, title, color, description)
-where not exists (select 1 from public.tasks t where t.title = d.title);
+where not exists (
+  select 1 from public.tasks t
+  join public.projects p on p.id = t.project_id
+  where p.name = 'Warenwirtschaft' and t.title = d.title
+);
 
 alter table public.tasks enable trigger tasks_notify;
 

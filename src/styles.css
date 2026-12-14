@@ -334,6 +334,114 @@ label.check {
   width: auto;
 }
 
+/* ------------------------------------------------------------ Projekte */
+.project-switcher {
+  position: relative;
+}
+.project-current {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 260px;
+  font-weight: 600;
+}
+.project-current .caret {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.project-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.project-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.project-menu {
+  left: 0;
+  right: auto;
+  width: 300px;
+}
+.project-menu li {
+  align-items: center;
+}
+.project-menu li.active {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  font-weight: 600;
+}
+.project-item {
+  flex: 1;
+  min-width: 0;
+}
+.project-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.project-new {
+  margin: 0.6rem 1rem;
+  width: calc(100% - 2rem);
+}
+
+/* ------------------------------------------------------------ Einstellungen */
+.access-matrix-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.access-matrix {
+  border-collapse: collapse;
+  width: 100%;
+}
+.access-matrix th,
+.access-matrix td {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+.access-matrix thead th {
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  max-width: 140px;
+}
+.access-matrix thead th > * {
+  vertical-align: middle;
+}
+.access-matrix thead th .project-name {
+  display: inline-block;
+  max-width: 110px;
+  margin-left: 0.35rem;
+}
+.access-matrix tbody th {
+  text-align: left;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.access-matrix tbody th > * {
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+.access-matrix td {
+  text-align: center;
+}
+.access-matrix input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+}
+.tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  color: var(--accent);
+}
+
 /* ------------------------------------------------------------ Notifications */
 .bell {
   position: relative;

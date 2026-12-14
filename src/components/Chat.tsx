@@ -6,6 +6,7 @@ import type { Message, Profile } from '../lib/types';
 import Avatar from './Avatar';
 
 interface Props {
+  projectId: string;
   userId: string;
   profiles: Map<string, Profile>;
   onError: (msg: string) => void;
@@ -25,8 +26,9 @@ function linkify(text: string) {
   );
 }
 
-export default function Chat({ userId, profiles, onError }: Props) {
+export default function Chat({ projectId, userId, profiles, onError }: Props) {
   const { rows, loading, upsert, remove } = useLiveTable<Message>('messages', {
+    eq: ['project_id', projectId],
     orderBy: 'created_at',
     ascending: false,
     limit: 300,
@@ -46,7 +48,7 @@ export default function Chat({ userId, profiles, onError }: Props) {
     if (!content || sending) return;
     setSending(true);
     setText('');
-    const { data, error } = await supabase.from('messages').insert({ content }).select().single();
+    const { data, error } = await supabase.from('messages').insert({ content, project_id: projectId }).select().single();
     setSending(false);
     if (error) {
       setText(content);
