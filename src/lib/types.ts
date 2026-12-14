@@ -27,10 +27,30 @@ export interface Profile {
   display_name: string;
   color: string;
   telegram_chat_id: string | null;
+  is_admin: boolean;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  description: string;
+  color: string;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProjectMember {
+  id: number;
+  project_id: string;
+  user_id: string;
+  added_by: string | null;
+  created_at: string;
 }
 
 export interface Task {
   id: string;
+  project_id: string;
   title: string;
   description: string;
   status: Status;
@@ -49,6 +69,7 @@ export type TaskDraft = Partial<Task> & Pick<Task, 'title' | 'status'>;
 
 export interface Message {
   id: number;
+  project_id: string;
   user_id: string | null;
   content: string;
   created_at: string;
@@ -58,8 +79,9 @@ export interface AppNotification {
   id: number;
   recipient_id: string;
   actor_id: string | null;
-  kind: 'task_created' | 'task_moved' | 'task_assigned' | 'task_deleted' | 'message';
+  kind: 'task_created' | 'task_moved' | 'task_assigned' | 'task_deleted' | 'message' | 'project_created' | 'project_deleted' | 'project_member_added';
   task_id: string | null;
+  project_id: string | null;
   message_id: number | null;
   body: string;
   read_at: string | null;
@@ -82,6 +104,7 @@ export const NOTE_COLORS: { name: string; value: string }[] = [
 
 export interface Board {
   id: string;
+  project_id: string;
   title: string;
   subtitle: string;
   created_by: string | null;

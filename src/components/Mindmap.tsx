@@ -4,6 +4,7 @@ import { useLiveTable } from '../lib/useLiveTable';
 import { CATEGORY_COLOR, NOTE_COLORS, type Board, type BoardItem, type TaskDraft } from '../lib/types';
 
 interface Props {
+  projectId: string;
   onError: (msg: string) => void;
   onInfo: (msg: string) => void;
   onCreateTask: (draft: TaskDraft) => void;
@@ -16,7 +17,6 @@ type DropTarget =
 /** Neue, noch nicht gespeicherte Karte: parentId = Kategorie der Notiz, null = neue Kategorie */
 type Draft = { parentId: string | null; seq: number };
 
-const STORAGE_KEY = 'collabo:board';
 const ZOOM_KEY = 'collabo:mindmap-zoom';
 const ZOOM_LEVELS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3];
 const clampZoom = (z: number) => Math.min(ZOOM_LEVELS.at(-1)!, Math.max(ZOOM_LEVELS[0], z));
@@ -36,8 +36,9 @@ function tilt(id: string) {
   return ((Math.abs(h) % 7) - 3) * 0.35;
 }
 
-export default function Mindmap({ onError, onInfo, onCreateTask }: Props) {
-  const boardsTable = useLiveTable<Board>('boards', { orderBy: 'created_at' });
+export default function Mindmap({ projectId, onError, onInfo, onCreateTask }: Props) {
+  const STORAGE_KEY = `collabo:board:${projectId}`;
+  const boardsTable = useLiveTable<Board>('boards', { orderBy: 'created_at', eq: ['project_id', projectId] });
   // Alle Einträge laden und clientseitig filtern: Realtime-DELETE-Events lassen sich nicht filtern.
   const itemsTable = useLiveTable<BoardItem>('board_items', { orderBy: 'position' });
 
@@ -45,7 +46,7 @@ export default function Mindmap({ onError, onInfo, onCreateTask }: Props) {
   const board = boardsTable.rows.find((b) => b.id === boardId) ?? boardsTable.rows[0];
   useEffect(() => {
     if (board) localStorage.setItem(STORAGE_KEY, board.id);
-  }, [board]);
+  }, [board, STORAGE_KEY]);
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState(false);
@@ -103,7 +104,7 @@ export default function Mindmap({ onError, onInfo, onCreateTask }: Props) {
   };
 
   const createBoard = async () => {
-    const { data, error } = await supabase.from('boards').insert({ title: 'Neue Pinnwand' }).select().single();
+    const { data, error } = await supabase.from('boards').insert({ title: 'Neue Pinnwand', project_id: projectId }).select().single();
     if (error) return onError(`Anlegen fehlgeschlagen: ${error.message}`);
     boardsTable.upsert(data as Board);
     setBoardId((data as Board).id);

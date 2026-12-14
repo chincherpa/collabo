@@ -1,7 +1,9 @@
 # Collabo
 
-Kleine Kollaborations-Web-App für ein Software-Projekt zu zweit:
+Kleine Kollaborations-Web-App für Software-Projekte zu zweit:
 
+- **Mehrere Projekte** – Umschalter oben links; jedes Projekt hat eigenes Kanban, Gantt, eigene Pinnwände und eigenen Chat. Projekte anlegen, umbenennen, einfärben und (samt Inhalt) löschen. Ungelesene Benachrichtigungen werden pro Projekt angezeigt
+- **Projektzugriff** – jedes Projekt hat eigene Mitglieder. Der Admin legt unter ⚙ *Einstellungen* per Haken fest, wer welches Projekt sieht; Nicht-Mitglieder sehen weder Karten noch Pinnwände, Chat oder Benachrichtigungen des Projekts (per Row Level Security in der Datenbank erzwungen)
 - **Kanban-Board** – Spalten Backlog / To Do / In Arbeit / Review / Erledigt, Drag & Drop, farbige Karten, Filter nach Person, Farbe und Text
 - **Gantt-Diagramm** – aus Start-/Enddatum der Karten; Balken per Maus verschieben bzw. an den Rändern verlängern, Zoom Tage/Wochen/Monate, Heute-Linie
 - **Mindmap / Pinnwand** – mehrere Pinnwände mit Titelkarte, Kategorien (Zeilen) und farbigen Notizzetteln; inline bearbeiten, per Drag & Drop umsortieren, Notiz mit einem Klick als Kanban-Karte ins Backlog übernehmen
@@ -47,10 +49,22 @@ pnpm dev                  # http://localhost:5173
 
 Beide Personen registrieren sich über die App. **Danach** unter
 **Authentication → Sign In / Providers → „Allow new users to sign up“** deaktivieren.
-Die Zugriffsregeln (RLS) erlauben jedem angemeldeten Nutzer Zugriff auf alle Karten und den Chat –
-offene Registrierung würde also Fremden Zugang geben.
+Fremde sähen zwar ohne Projektmitgliedschaft keine Projektinhalte, könnten aber eigene Projekte anlegen
+und die Profilnamen sehen – offene Registrierung ist daher nicht empfehlenswert.
 
-### 4. Deployment
+### 4. Admin festlegen
+
+Admins sehen alle Projekte, verwalten unter ⚙ *Einstellungen* die Projektmitglieder und dürfen Projekte löschen.
+Admin-Rechte werden nur per SQL vergeben (Nutzer können sich nicht selbst dazu machen):
+
+```sql
+update public.profiles set is_admin = true where display_name = '<Name>';
+```
+
+Wer ein Projekt anlegt, wird automatisch Mitglied. Neu registrierte Personen sehen zunächst kein Projekt,
+bis der Admin sie hinzufügt.
+
+### 5. Deployment
 
 Es gibt keinen automatischen Deploy-Workflow. Der statische Build (`pnpm build` → `dist/`) läuft
 auf jedem statischen Hoster (z. B. Vercel, Netlify, Cloudflare Pages). Supabase-URL und Publishable Key
@@ -64,10 +78,13 @@ Redirect URL eintragen (für lokale Entwicklung auch `http://localhost:5173/`).
 
 | Tabelle         | Zweck |
 |-----------------|-------|
-| `profiles`      | Anzeigename, Farbe, `telegram_chat_id`; wird beim Signup automatisch angelegt |
-| `tasks`         | Karten: Titel, Beschreibung, Status, Farbe, Position, Zuständig, Start/Ende, Fortschritt |
-| `messages`      | Chat |
-| `notifications` | Wird ausschließlich per Trigger befüllt (für alle außer dem Auslöser). Client darf nur `read_at` setzen. |
+| `profiles`      | Anzeigename, Farbe, `telegram_chat_id`, `is_admin`; wird beim Signup automatisch angelegt |
+| `projects`      | Projekte: Name, Beschreibung, Farbe. Löschen entfernt alle zugehörigen Karten, Pinnwände und Nachrichten (Kaskade) |
+| `project_members` | Wer welches Projekt sieht. Nur Admins dürfen Einträge anlegen/löschen; neue Projekte per RPC `create_project()` (Ersteller wird Mitglied) |
+| `tasks`         | Karten (je Projekt): Titel, Beschreibung, Status, Farbe, Position, Zuständig, Start/Ende, Fortschritt |
+| `messages`      | Chat (je Projekt) |
+| `boards` / `board_items` | Pinnwände (je Projekt) mit Kategorien und Notizen |
+| `notifications` | Wird ausschließlich per Trigger befüllt (für alle außer dem Auslöser), Text mit `[Projektname]`-Präfix. Client darf nur `read_at` setzen. |
 
 Reine Positionsänderungen (Umsortieren innerhalb einer Spalte) erzeugen bewusst keine Benachrichtigung.
 
@@ -93,5 +110,6 @@ Erfolgreich versendete Benachrichtigungen bekommen `telegram_sent_at` gesetzt.
 
 - Abhängigkeiten zwischen Aufgaben (Pfeile im Gantt), Meilensteine
 - Kommentare an Karten, Labels/Tags, Anhänge (Supabase Storage)
-- Mehrere Projekte/Boards
+- Karten zwischen Projekten verschieben
+- Rollen pro Projekt (z. B. nur lesen)
 - Telegram-Bot mit Befehlen (z.B. `/neu Titel` legt eine Karte an)
